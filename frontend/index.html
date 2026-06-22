@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI SDE Agent Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/frontend/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">🤖</div>
+                <h2>Git-Review<span>.AI</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" id="nav-repos">
+                    <span class="icon">📁</span> Repositories
+                </a>
+                <a href="#" class="nav-item" id="nav-prs">
+                    <span class="icon">🌿</span> Pull Requests
+                </a>
+            </nav>
+            <div class="status-indicator">
+                <div class="pulse-dot"></div>
+                <span>Claude 3.5 Sonnet Connected</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1>Dashboard Summary</h1>
+                <div class="user-profile">
+                    <div class="profile-pic">SDE</div>
+                </div>
+            </header>
+
+            <!-- Summary Stats -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Repositories Linked</h3>
+                        <p class="stat-value" id="stat-repos">0</p>
+                    </div>
+                    <div class="stat-icon purple">📁</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>PRs Processed</h3>
+                        <p class="stat-value" id="stat-prs">0</p>
+                    </div>
+                    <div class="stat-icon blue">🌿</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Pending Reviews</h3>
+                        <p class="stat-value" id="stat-pending">0</p>
+                    </div>
+                    <div class="stat-icon yellow">⏳</div>
+                </div>
+            </section>
+
+            <!-- Content Area -->
+            <section class="content-card">
+                <div class="card-header">
+                    <h2>Active Pull Request Reviews</h2>
+                    <button class="btn btn-primary" id="btn-trigger-mock">Simulate New PR webhook</button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="pr-table">
+                        <thead>
+                            <tr>
+                                <th>PR Info</th>
+                                <th>Repository</th>
+                                <th>Branch</th>
+                                <th>Review Issues</th>
+                                <th>Security Alerts</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pr-table-body">
+                            <!-- Dynamically populated -->
+                            <tr>
+                                <td colspan="7" class="loading-cell">Loading pull request logs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Review Detail Sliding Overlay Panel -->
+    <div class="overlay" id="detail-overlay">
+        <div class="panel">
+            <div class="panel-header">
+                <div class="panel-title-area">
+                    <span class="badge" id="panel-pr-status">Completed</span>
+                    <h2 id="panel-pr-title">PR Title</h2>
+                    <p id="panel-pr-repo">repository/name</p>
+                </div>
+                <button class="btn-close" id="btn-close-overlay">&times;</button>
+            </div>
+            
+            <div class="panel-tabs">
+                <button class="tab-btn active" data-tab="code-reviews">Code Reviews</button>
+                <button class="tab-btn" data-tab="security">Security Alerts</button>
+                <button class="tab-btn" data-tab="unit-tests">AI-Generated Tests</button>
+            </div>
+
+            <div class="panel-content">
+                <!-- Tab: Code Reviews -->
+                <div class="tab-pane active" id="tab-code-reviews">
+                    <div class="review-list" id="review-list-container">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Tab: Security -->
+                <div class="tab-pane" id="tab-security">
+                    <div class="security-list" id="security-list-container">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Tab: Unit Tests -->
+                <div class="tab-pane" id="tab-unit-tests">
+                    <div class="code-output-header">
+                        <span>Generated Unit Tests (Claude 3.5 Sonnet)</span>
+                        <button class="btn btn-secondary btn-sm" id="btn-copy-code">Copy Code</button>
+                    </div>
+                    <pre class="code-block"><code id="code-test-container" class="language-python"># Tests will load here</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/frontend/app.js"></script>
+</body>
+</html>
